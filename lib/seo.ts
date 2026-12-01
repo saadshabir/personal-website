@@ -5,47 +5,50 @@ type SeoPage = {
   path: string;
   title: string;
   description: string;
-  label: string;
 };
+
+type PageMetadata = SeoPage & { tabTitle: string };
 
 export const SEO_PAGES = {
   home: {
     path: "/",
-    title: "Networks & Systems",
+    title: SITE_CONFIG.focus,
+    tabTitle: SITE_CONFIG.alternateName,
     description: SITE_CONFIG.description,
-    label: "NETWORKS & SYSTEMS",
   },
   work: {
     path: "/work",
     title: "Work Experience",
+    tabTitle: "Work",
     description:
       "Muhammad Saad Shabir's network technician experience at AriesTECH, supporting Cisco infrastructure and automating network configuration with Python.",
-    label: "WORK EXPERIENCE",
   },
   projects: {
     path: "/projects",
     title: "Network & Systems Projects",
+    tabTitle: "Projects",
     description:
       "Muhammad Saad Shabir's networking projects: ZTAP for Kubernetes eBPF policy enforcement, NetScope for Rust packet analysis, and RouteProof for C++ routing simulation.",
-    label: "PROJECTS",
   },
   writing: {
     path: "/writing",
     title: "Technical Writing",
+    tabTitle: "Writing",
     description:
       "Technical articles by Muhammad Saad Shabir on Kubernetes network policy, eBPF enforcement, zero-trust networking, and formal proofs with Lean 4.",
-    label: "WRITING",
   },
   about: {
     path: "/about",
     title: "About",
+    tabTitle: "About",
     description:
       "About Muhammad Saad Shabir, a Network Technology student at Carleton University building tools for network security, routing, and packet analysis.",
-    label: "ABOUT",
   },
-} as const satisfies Record<string, SeoPage>;
+} as const satisfies Record<string, PageMetadata>;
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 } as const;
+export const SHARE_IMAGE_BASE_PATH = "/og/v2";
+export const SHARE_IMAGE_EXTENSION = ".png";
 
 export function getCanonicalUrl(path: string) {
   return new URL(path, SITE_CONFIG.url).href;
@@ -57,20 +60,26 @@ export const AUTHOR = {
   "@type": "Person",
   "@id": `${authorUrl}#person`,
   name: SITE_CONFIG.name,
+  alternateName: SITE_CONFIG.alternateName,
   url: authorUrl,
+  sameAs: [SITE_CONFIG.github, SITE_CONFIG.linkedin],
 } as const;
 
 export function getShareImage(slug: string, title: string) {
+  const url = getCanonicalUrl(`${SHARE_IMAGE_BASE_PATH}/${slug}${SHARE_IMAGE_EXTENSION}`);
   return {
-    url: getCanonicalUrl(`/og/${slug}`),
+    url,
+    secureUrl: url,
     ...SHARE_IMAGE_SIZE,
     type: "image/png",
-    alt: `${title} — ${SITE_CONFIG.name}`,
+    alt: slug === "home"
+      ? `${SITE_CONFIG.name} | ${title}`
+      : `${title} | ${SITE_CONFIG.name}`,
   };
 }
 
-function createMetadata(page: Omit<SeoPage, "label">, slug: string, publishedAt?: string, updatedAt?: string): Metadata {
-  const title =
+function createMetadata(page: PageMetadata, slug: string, publishedAt?: string, updatedAt?: string): Metadata {
+  const shareTitle =
     page.path === "/"
       ? `${SITE_CONFIG.name} | ${page.title}`
       : `${page.title} | ${SITE_CONFIG.name}`;
@@ -78,12 +87,12 @@ function createMetadata(page: Omit<SeoPage, "label">, slug: string, publishedAt?
   const image = getShareImage(slug, page.title);
 
   return {
-    title: { absolute: title },
+    title: page.path === "/" ? { absolute: page.tabTitle } : page.tabTitle,
     description: page.description,
     alternates: { canonical: url },
     robots: { "max-image-preview": "large" },
     openGraph: {
-      title,
+      title: shareTitle,
       description: page.description,
       url,
       siteName: SITE_CONFIG.name,
@@ -100,7 +109,7 @@ function createMetadata(page: Omit<SeoPage, "label">, slug: string, publishedAt?
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: shareTitle,
       description: page.description,
       images: [{ url: image.url, alt: image.alt }],
     },
@@ -112,7 +121,7 @@ export function getPageMetadata(key: keyof typeof SEO_PAGES): Metadata {
 }
 
 export function getArticle(slug: string) {
-  const article = WRITING.find((entry) => entry.url === `/writing/${slug}`);
+  const article = WRITING.find((entry) => entry.slug === slug);
   if (!article) throw new Error(`Unknown article: ${slug}`);
   return article;
 }
@@ -123,6 +132,7 @@ export function getArticleMetadata(slug: string): Metadata {
     {
       path: article.url,
       title: article.title,
+      tabTitle: article.tabTitle,
       description: article.description,
     },
     slug,
@@ -135,12 +145,11 @@ export function getSharePage(slug: string): SeoPage | undefined {
   if (Object.hasOwn(SEO_PAGES, slug)) {
     return SEO_PAGES[slug as keyof typeof SEO_PAGES];
   }
-  const article = WRITING.find((entry) => entry.url === `/writing/${slug}`);
+  const article = WRITING.find((entry) => entry.slug === slug);
   if (!article) return undefined;
   return {
     path: article.url,
     title: article.title,
     description: article.description,
-    label: `WRITING / ${article.publishedAt}`,
   };
 }

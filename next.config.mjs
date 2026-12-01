@@ -1,7 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  allowedDevOrigins: ["127.0.0.1"],
   async redirects() {
     return [
+      {
+        source: "/og/:slug([a-z0-9-]+)",
+        destination: "/og/v2/:slug.png",
+        permanent: true,
+      },
       {
         source: "/writing/ztap-restart-continuity",
         destination: "/writing/ztap-native-policy-persistent-enforcement",

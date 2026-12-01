@@ -43,9 +43,10 @@ export default function EmailButton({
         type="button"
         onClick={handleEmailClick}
         aria-label="Copy email address"
-        className="text-link email-copy"
+        className="portfolio-action email-copy"
+        data-copied={isCopied}
       >
-        {isCopied ? "Copied" : "Email"}
+        Email <span className="action-mark" aria-hidden="true">{isCopied ? "[COPIED]" : "[+]"}</span>
       </button>
       <span role="status" className="sr-only">
         {isCopied ? "Email address copied." : ""}

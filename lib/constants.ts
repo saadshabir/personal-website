@@ -7,10 +7,10 @@ export const SITE_CONFIG = {
   github: "https://github.com/saadshabir",
   linkedin: "https://www.linkedin.com/in/saadshabir/",
   resume: "/MuhammadSaad-Shabir_Resume.pdf",
-  portrait: "/images/muhammad-saad-shabir.jpg",
   location: "Ottawa, Canada",
+  focus: "Systems & infrastructure",
   description:
-    "Explore Muhammad Saad Shabir’s portfolio of Kubernetes network policy, routing simulation, and packet analysis projects. Based in Ottawa, Canada.",
+    "Muhammad Saad Shabir builds tools for Kubernetes network security, routing simulation, and packet analysis in Ottawa, Canada.",
   school: "Carleton University",
   schoolUrl: "https://carleton.ca/",
 } as const;
@@ -20,7 +20,6 @@ type ProjectCategory = "active" | "past" | "earlier-experiments";
 type Project = {
   id: string;
   name: string;
-  displayTitle?: string;
   url: string;
   description: string;
   tags: readonly string[];
@@ -37,19 +36,21 @@ export const PROJECT_CATEGORIES: readonly {
 ];
 
 type WritingEntry = {
-  id: string;
+  slug: string;
   title: string;
+  tabTitle: string;
   description: string;
   publishedAt: string;
   updatedAt?: string;
-  url: string;
   projectId?: string;
 };
 
-type Experience = {
+export type Experience = {
+  id: string;
   position: string;
   company: string;
-  dates: string;
+  startDate: string;
+  endDate: string;
   description: readonly string[];
 };
 
@@ -58,32 +59,29 @@ export const PROJECTS = [
   {
     id: "001",
     name: "ZTAP",
-    displayTitle: "ZTAP: Controls the network",
     category: "active",
     url: "https://github.com/saadshabir/ZTAP",
     description:
       "Experimental Linux node agent that uses per-container eBPF to enforce Kubernetes NetworkPolicy rules for IPv4 TCP and UDP traffic. Exports allow and deny decisions through OpenTelemetry.",
-    tags: ["ebpf", "kubernetes", "network-policy"],
+    tags: ["eBPF", "Kubernetes", "Network policy"],
   },
   {
     id: "002",
     name: "NetScope",
-    displayTitle: "NetScope: Observes the network",
     category: "active",
     url: "https://github.com/saadshabir/NetScope",
     description:
       "Rust CLI for offline PCAP analysis and live packet capture, with TCP/UDP flow tracking, SYN-flood and port-scan heuristics, a local dashboard, and Prometheus metrics.",
-    tags: ["rust", "packet-analysis", "flow-analysis"],
+    tags: ["Rust", "Packet analysis", "Flow analysis"],
   },
   {
     id: "007",
     name: "RouteProof",
-    displayTitle: "RouteProof: Predicts and verifies the network",
     category: "active",
     url: "https://github.com/saadshabir/RouteProof",
     description:
       "C++20 routing simulator for OSPF-style networks with ECMP, deterministic link/router failure replay, and reachability analysis. Validated against FRRouting with reproducible benchmarks.",
-    tags: ["cpp20", "ospf", "network-verification"],
+    tags: ["C++20", "OSPF", "Network verification"],
   },
   {
     id: "003",
@@ -92,7 +90,7 @@ export const PROJECTS = [
     url: "https://github.com/saadshabir/pci-segment",
     description:
       "Go CLI for PCI-DSS network segmentation with YAML policies, Linux eBPF enforcement, AWS/Azure security group syncing, and HTML/JSON audit reports.",
-    tags: ["pci-dss", "network-segmentation", "ebpf"],
+    tags: ["PCI DSS", "Network segmentation", "eBPF"],
   },
   {
     id: "004",
@@ -101,7 +99,7 @@ export const PROJECTS = [
     url: "https://github.com/saadshabir/cloud-netmapper",
     description:
       "Go CLI that maps AWS networks, generates topology diagrams, flags security risks, and tracks infrastructure drift.",
-    tags: ["aws", "network-topology", "drift-detection"],
+    tags: ["AWS", "Network topology", "Drift detection"],
   },
   {
     id: "005",
@@ -110,7 +108,7 @@ export const PROJECTS = [
     url: "https://github.com/saadshabir/net-guardian",
     description:
       "Python network auditor with ARP device discovery, Nmap port and service scanning, risk checks, anomaly detection, scan history, and JSON/CSV/HTML reports.",
-    tags: ["python", "nmap", "anomaly-detection"],
+    tags: ["Python", "Nmap", "Anomaly detection"],
   },
   {
     id: "008",
@@ -119,7 +117,7 @@ export const PROJECTS = [
     url: "https://github.com/saadshabir/CloudChat",
     description:
       "Microblogging platform built with Next.js, TypeScript, and PostgreSQL, with Clerk authentication, live feed updates, likes, replies, and reposts.",
-    tags: ["nextjs", "postgresql", "microblogging"],
+    tags: ["Next.js", "PostgreSQL", "Microblogging"],
   },
   {
     id: "006",
@@ -128,48 +126,55 @@ export const PROJECTS = [
     url: "https://github.com/saadshabir/personal-ai-cli",
     description:
       "Self-hosted AI chatbot for the terminal that answers questions about your documents using Ollama, LangChain, and ChromaDB, with source citations.",
-    tags: ["local-llm", "rag", "ollama"],
+    tags: ["Local LLM", "RAG", "Ollama"],
   },
 ] as const satisfies readonly Project[];
 
 export type ProjectName = (typeof PROJECTS)[number]["name"];
 
-export const WRITING: readonly WritingEntry[] = [
+const articles: readonly WritingEntry[] = [
   {
-    id: "004",
+    slug: "ztap-native-policy-persistent-enforcement",
     title: "ZTAP: Native Policy, Persistent Enforcement",
+    tabTitle: "ZTAP Policy",
     description:
       "How ZTAP enforces native Kubernetes NetworkPolicy with eBPF, preserves policy through agent restarts, and reduces reconciliation overhead and build size.",
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-28",
-    url: "/writing/ztap-native-policy-persistent-enforcement",
     projectId: "001",
   },
   {
-    id: "002",
+    slug: "add-commutative",
     title: "Using a Computer to Prove a + b = b + a",
+    tabTitle: "Lean 4 Proof",
     description:
       "A step-by-step proof that natural-number addition is commutative, using Peano axioms, induction, and the Lean 4 proof assistant.",
     publishedAt: "2026-07-18",
-    url: "/writing/add-commutative",
   },
   {
-    id: "001",
+    slug: "building-zero-trust-with-ebpf",
     title: "Building Zero Trust with eBPF",
+    tabTitle: "eBPF Zero Trust",
     description:
       "A practical look at moving from iptables to eBPF for identity-based network policy, safe policy updates, and observable zero-trust enforcement.",
     publishedAt: "2026-03-28",
-    url: "/writing/building-zero-trust-with-ebpf",
     projectId: "001",
   },
 ];
 
+export const WRITING = articles.map((article) => ({
+  ...article,
+  url: `/writing/${article.slug}`,
+}));
+
 // Experience data
 export const EXPERIENCE: readonly Experience[] = [
   {
+    id: "ariestech",
     position: "Network Technician",
     company: "AriesTECH",
-    dates: "January 2024 - April 2025",
+    startDate: "2024-01",
+    endDate: "2025-04",
     description: [
       "Configured and supported Cisco network infrastructure, maintained 99.9% uptime, and used Python to cut setup time by 30%.",
     ],

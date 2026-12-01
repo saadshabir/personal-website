@@ -1,8 +1,10 @@
+import { SITE_CONFIG } from "@/lib/constants";
+
 const dateFormats = {
-  short: new Intl.DateTimeFormat("en-US", {
+  short: new Intl.DateTimeFormat(SITE_CONFIG.language, {
     month: "short", year: "numeric", timeZone: "UTC",
   }),
-  long: new Intl.DateTimeFormat("en-US", {
+  long: new Intl.DateTimeFormat(SITE_CONFIG.language, {
     month: "long", day: "numeric", year: "numeric", timeZone: "UTC",
   }),
 };

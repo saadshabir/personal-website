@@ -17,18 +17,17 @@ export default function RelatedProject({
       <span>Project</span>
       <Link
         href={`/projects#${project.name.toLowerCase()}`}
-        className="related-link"
+        className="portfolio-action"
       >
-        {project.name}
+        {project.name} <span className="action-mark" aria-hidden="true">[→]</span>
       </Link>
-      <span aria-hidden="true">·</span>
       <a
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="related-link"
+        className="portfolio-action"
       >
-        GitHub
+        GitHub <span className="action-mark" aria-hidden="true">[↗]</span>
       </a>
     </nav>
   );
