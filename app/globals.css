@@ -269,7 +269,6 @@
 }
 .writing-row:last-child { border-block-end: 1px solid var(--surface-border); }
 .writing-row time { font-size: 14px; grid-column: 1 / -1; }
-.writing-row h2 { font-weight: 700; }
 
 @media (min-width: 769px) {
   .portfolio-directory { padding-block-start: 54px; }
