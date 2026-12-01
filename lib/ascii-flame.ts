@@ -4,6 +4,10 @@
 
 const GLYPHS = "...::/\\/\\/\\+=*abcdef01XYZ#";
 const NOISE_SIZE = 256;
+const glyphCodes = Uint8Array.from({ length: 256 }, (_, heat) =>
+  heat === 0 ? 32 : GLYPHS.charCodeAt(Math.min(heat, GLYPHS.length - 1)),
+);
+const decoder = new TextDecoder();
 
 function createValueNoise() {
   const values = Array.from({ length: NOISE_SIZE }, () => Math.random());
@@ -33,7 +37,13 @@ function createValueNoise() {
 }
 
 export function createFlame(columns: number, rows: number) {
-  return { columns, rows, heat: new Uint8Array(columns * rows), noise: createValueNoise() };
+  return {
+    columns, rows,
+    heat: new Uint8Array(columns * rows),
+    // Leave a newline between rows. Only glyph positions change from frame to frame.
+    frame: new Uint8Array((columns + 1) * rows - 1).fill(10),
+    noise: createValueNoise(),
+  };
 }
 
 export function stepFlame(
@@ -60,18 +70,19 @@ export function stepFlame(
       heat[destination] = Math.max(0, heat[below + x] - Math.floor(Math.random() * 3));
     }
   }
+}
 
-  let frame = "";
+export function renderFlame({ columns, rows, heat, frame }: ReturnType<typeof createFlame>) {
   let hasHeat = false;
 
   for (let y = 0; y < rows; y++) {
-    if (y) frame += "\n";
+    const row = y * columns;
     for (let x = 0; x < columns; x++) {
-      const intensity = heat[y * columns + x];
+      const intensity = heat[row + x];
       if (intensity) hasHeat = true;
-      frame += intensity ? GLYPHS[Math.min(intensity, GLYPHS.length - 1)] : " ";
+      frame[row + y + x] = glyphCodes[intensity];
     }
   }
 
-  return hasHeat ? frame : "";
+  return hasHeat ? decoder.decode(frame) : "";
 }

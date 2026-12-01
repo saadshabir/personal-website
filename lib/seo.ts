@@ -16,13 +16,6 @@ export const SEO_PAGES = {
     tabTitle: SITE_CONFIG.alternateName,
     description: SITE_CONFIG.description,
   },
-  work: {
-    path: "/work",
-    title: "Work Experience",
-    tabTitle: "Work",
-    description:
-      "Muhammad Saad Shabir's network technician experience at AriesTECH, supporting Cisco infrastructure and automating network configuration with Python.",
-  },
   projects: {
     path: "/projects",
     title: "Network & Systems Projects",

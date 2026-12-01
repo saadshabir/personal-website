@@ -1,4 +1,4 @@
-import Link from "next/link";
+import IntentLink from "@/components/IntentLink";
 import JsonLd from "@/components/JsonLd";
 import { SITE_CONFIG } from "@/lib/constants";
 import { AUTHOR, getPageMetadata, SEO_PAGES } from "@/lib/seo";
@@ -29,7 +29,7 @@ export default function AboutPage() {
       <div className="about-copy">
         <p>I&apos;m {SITE_CONFIG.name}, a Network Technology student at {SITE_CONFIG.school} in {SITE_CONFIG.location}.</p>
         <p>I build tools for network security, traffic analysis, and system reliability. I focus on correctness, measuring performance, and understanding how systems behave when something fails.</p>
-        <p>I work on Kubernetes network policies with <Link className="text-link" href="/projects#ztap">ZTAP</Link>, routing and failure simulation with <Link className="text-link" href="/projects#routeproof">RouteProof</Link>, and packet and flow analysis with <Link className="text-link" href="/projects#netscope">NetScope</Link>.</p>
+        <p>I work on Kubernetes network policies with <IntentLink className="text-link" href="/projects#ztap">ZTAP</IntentLink>, routing and failure simulation with <IntentLink className="text-link" href="/projects#routeproof">RouteProof</IntentLink>, and packet and flow analysis with <IntentLink className="text-link" href="/projects#netscope">NetScope</IntentLink>.</p>
         <p>I&apos;m interested in applying those skills to the infrastructure behind payments, trading, and financial markets.</p>
       </div>
       <section className="about-licenses" aria-labelledby="license-heading">

@@ -7,14 +7,15 @@ import AsciiFlame from "@/components/AsciiFlame";
 import PortfolioBack from "@/components/PortfolioBack";
 import { ThemeToggleButton } from "@/components/ThemeToggleButton";
 import { SITE_CONFIG } from "@/lib/constants";
+import { AUTHOR } from "@/lib/seo";
 import { SITE_THEMES } from "@/lib/themes";
 import "./globals.css";
 
 const mono = localFont({
-  src: "./fonts/iAWriterMonoS-Regular.woff2",
+  src: "./fonts/portfolio-mono-latin.woff2",
   weight: "400",
   display: "swap",
-  variable: "--font-ia-writer",
+  variable: "--font-portfolio-mono",
   adjustFontFallback: false,
 });
 
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     default: SITE_CONFIG.alternateName,
     template: "MSS | %s",
   },
-  authors: [{ name: SITE_CONFIG.name }],
+  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: SITE_CONFIG.name,
   publisher: SITE_CONFIG.name,
   formatDetection: {

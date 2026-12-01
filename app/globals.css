@@ -1,5 +1,11 @@
 @layer reset, base;
 
+@font-face {
+  font-family: "Portfolio Mono Extended";
+  src: url("./fonts/iAWriterMonoS-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
   html { -webkit-text-size-adjust: 100%; tab-size: 4; }
@@ -7,7 +13,6 @@
   a { color: inherit; text-decoration: inherit; }
   code, pre, button { font: inherit; }
   ol, ul { list-style: none; }
-  img, svg { display: block; max-width: 100%; height: auto; }
   table { text-indent: 0; border-collapse: collapse; }
   button { color: inherit; background: transparent; }
 }
@@ -18,8 +23,8 @@
     --foreground: #36363e;
     --surface-border: color-mix(in srgb, var(--foreground) 31%, var(--background));
     --code-background: color-mix(in srgb, var(--foreground) 4%, var(--background));
-    --edge: clamp(24px, 3.4vw, 56px);
-    --top-edge: clamp(28px, 6.6svh, 60px);
+    --edge: 40px;
+    --top-edge: 44px;
     color-scheme: light;
   }
 
@@ -76,7 +81,7 @@
     min-height: 100svh;
     background: var(--background);
     color: var(--foreground);
-    font: 400 16px / 24px var(--font-ia-writer), ui-monospace, monospace;
+    font: 400 16px / 24px var(--font-portfolio-mono), "Portfolio Mono Extended", ui-monospace, monospace;
   }
 
   a:focus-visible, button:focus-visible {
@@ -114,6 +119,8 @@
   cursor: pointer;
 }
 
+.portfolio-directory .portfolio-action { padding-inline-start: 0; }
+
 .action-mark { visibility: hidden; white-space: nowrap; }
 .portfolio-action:is(:hover, :focus-visible, :active) .action-mark { visibility: visible; }
 .portfolio-action:is(:focus-visible, :active) {
@@ -124,8 +131,7 @@
   background: var(--foreground);
 }
 
-.work-shortcut { display: inline-grid; grid-template-columns: 11ch max-content auto; gap: 1ch; }
-.work-shortcut .action-mark { justify-self: end; }
+.work-entry { display: grid; grid-template-columns: 11ch max-content; gap: 1ch; }
 .work-period { white-space: nowrap; }
 .portfolio-directory .directory-email-compose { display: none; }
 
@@ -209,9 +215,9 @@
 .page-intro h1 { text-transform: uppercase; }
 .section-label { margin-block-end: 8px; text-transform: uppercase; }
 .project-section + .project-section { margin-block-start: 32px; }
-.project-row, .experience-row { border-block-start: 1px solid var(--surface-border); padding-block: 14px; }
-.project-row:last-child, .experience-row:last-child { border-block-end: 1px solid var(--surface-border); }
-.project-row h3, .experience-row h2 { font-weight: 700; }
+.project-row { border-block-start: 1px solid var(--surface-border); padding-block: 14px; }
+.project-row:last-child { border-block-end: 1px solid var(--surface-border); }
+.project-row h3 { font-weight: 700; }
 .project-tags { font-size: 14px; margin-block-start: 4px; }
 .project-description { margin-block-start: 6px; }
 .project-links { margin-block-start: 10px; }
@@ -245,9 +251,6 @@
   }
 }
 
-.experience-date { font-size: 14px; }
-.experience-description { margin-block-start: 8px; }
-
 .portfolio-main:has(.about-page), .about-page {
   display: flex;
   flex: 1;
@@ -262,31 +265,8 @@
 .about-licenses h2 { margin-block-end: 4px; text-transform: uppercase; }
 .about-licenses ul { display: flex; flex-wrap: wrap; column-gap: 16px; }
 
-.article-header h1 { font-size: 22px; line-height: 1.3; text-wrap: pretty; }
-.article-dates { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-block-start: 12px; font-size: 14px; }
-.article-actions { margin-block-start: 8px; }
-.related-project { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
-.article-prose { max-width: 68ch; margin-block-start: 30px; }
-.article-body > * + * { margin-block-start: 16px; }
-.article-body > h2, .article-body > h3 { font-weight: 700; margin-block-start: 30px; }
-.article-body > ul, .article-body > ol { padding-inline-start: 24px; }
-.article-body > ul { list-style: disc; }
-.article-body > ol { list-style: decimal; }
-.article-body li + li { margin-block-start: 6px; }
-.article-note { border-inline-start: 1px solid var(--surface-border); padding-inline-start: 12px; }
-.code-block { overflow-x: auto; padding: 12px; border: 1px solid var(--surface-border); background: var(--code-background); font-size: 14px; }
-.inline-code { padding-inline: .2em; background: var(--code-background); }
-.table-scroll { overflow-x: auto; }
-.measurement-table { width: 100%; text-align: start; font-size: 14px; }
-.measurement-table caption { margin-block-end: 8px; text-align: start; }
-.measurement-table tr { border-block-end: 1px solid var(--surface-border); }
-.measurement-table th, .measurement-table td { padding-block: 8px; }
-.measurement-table tbody th { font-weight: 400; }
-.measurement-table th:not(:last-child), .measurement-table td:not(:last-child) { padding-inline-end: 14px; }
-.measurement-value { white-space: nowrap; }
-
 @media (max-width: 768px) {
-  :root { --top-edge: 28px; }
+  :root { --edge: 24px; --top-edge: 32px; }
   html { scroll-padding-block-end: 0; }
   .portfolio-shell {
     grid-template-columns: minmax(0, 1fr);
@@ -294,17 +274,29 @@
     gap: 16px;
   }
   .portfolio-directory { gap: 20px; }
-  .portfolio-action { min-height: 28px; }
+  .portfolio-action, .work-entry { min-height: 28px; }
   .portfolio-directory nav .portfolio-action, .project-links .portfolio-action {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
   }
-  .portfolio-directory nav .work-shortcut { display: grid; }
   .directory-email-copy, .theme-label { display: none; }
   .action-mark { visibility: visible; }
   .portfolio-theme { margin-block: auto 0; padding-block: 0; }
   .portfolio-theme .portfolio-action { min-width: 44px; min-height: 44px; }
+  .portfolio-shell:has(.portfolio-directory) {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(96px, 1fr);
+  }
+  .portfolio-column:has(.portfolio-directory) { display: contents; }
+  .portfolio-column:has(.portfolio-directory) .portfolio-main { grid-column: 1 / -1; }
+  .portfolio-column:has(.portfolio-directory) .portfolio-theme {
+    position: static;
+    align-self: end;
+    justify-self: start;
+    margin: 0;
+  }
+  .portfolio-column:has(.portfolio-directory) .portfolio-theme .portfolio-action { text-align: start; }
   .portfolio-column:has(.portfolio-back) .portfolio-theme {
     position: fixed;
     z-index: 2;
@@ -313,4 +305,11 @@
     margin: 0;
   }
   .flame-pane { position: relative; inset-block-start: auto; block-size: min(42svh, 336px); min-block-size: 192px; }
+  .portfolio-shell:has(.portfolio-directory) .flame-pane {
+    align-self: end;
+    block-size: 100%;
+    min-block-size: 0;
+    max-block-size: 336px;
+  }
+  .portfolio-shell:has(.portfolio-directory) .flame-hint { inset-block: auto 10px; }
 }

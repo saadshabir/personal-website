@@ -14,11 +14,7 @@ export default function ArticleHeader({ slug, title }: { slug: string; title?: s
           <span>Updated <time dateTime={article.updatedAt}>{formatWritingDate(article.updatedAt, "long")}</time></span>
         )}
       </p>
-      {article.projectId && (
-        <div className="article-actions">
-          <RelatedProject projectId={article.projectId} />
-        </div>
-      )}
+      {article.projectId && <RelatedProject projectId={article.projectId} />}
     </header>
   );
 }

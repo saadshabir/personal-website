@@ -3,7 +3,6 @@ import ProjectCard from "@/components/ProjectCard";
 import { getPageMetadata } from "@/lib/seo";
 
 export const metadata = getPageMetadata("projects");
-const featuredOrder = ["ZTAP", "RouteProof", "NetScope"];
 
 export default function ProjectsPage() {
   return (
@@ -13,7 +12,6 @@ export default function ProjectsPage() {
       </header>
       {PROJECT_CATEGORIES.map((category) => {
         const projects = PROJECTS.filter((project) => project.category === category.id);
-        if (category.id === "active") projects.sort((a, b) => featuredOrder.indexOf(a.name) - featuredOrder.indexOf(b.name));
         return (
           <section key={category.id} id={category.id === "active" ? "active-projects" : undefined} className="project-section">
             <h2 className="section-label">{category.title}</h2>

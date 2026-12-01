@@ -1,25 +1,26 @@
-import Link from "next/link";
+import IntentLink from "@/components/IntentLink";
 import ArticleStructuredData from "@/components/ArticleStructuredData";
 import { getArticleMetadata } from "@/lib/seo";
 import ArticleHeader from "@/components/ArticleHeader";
+import "../article.css";
 
 export const metadata = getArticleMetadata("building-zero-trust-with-ebpf");
 
 export default function BlogPostPage() {
   return (
-    <section className="article-page">
+    <article className="article-page">
       <ArticleStructuredData slug="building-zero-trust-with-ebpf" />
       <ArticleHeader slug="building-zero-trust-with-ebpf" />
 
-      <article className="article-prose">
+      <div className="article-prose">
         <div className="article-body">
           <aside className="article-note">
             this post describes an earlier version of ZTAP. the commands, policy
             model, and backends have since changed. i wrote about the current agent
             in{" "}
-            <Link href="/writing/ztap-native-policy-persistent-enforcement" className="article-link">
+            <IntentLink href="/writing/ztap-native-policy-persistent-enforcement" className="article-link">
               ZTAP: Native Policy, Persistent Enforcement
-            </Link>
+            </IntentLink>
             .
           </aside>
           <h2>
@@ -580,7 +581,7 @@ for event := range monitor.Subscribe(ctx) {
 
           <p>and then, once it’s boring, you can make it fast.</p>
         </div>
-      </article>
-    </section>
+      </div>
+    </article>
   );
 }

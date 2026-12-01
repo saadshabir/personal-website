@@ -9,8 +9,7 @@ export default function EmailButton({
 }: {
   email: string;
 }): React.JSX.Element {
-  const [isCopied, setIsCopied] = useState(false);
-  const [copyFailed, setCopyFailed] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -22,18 +21,16 @@ export default function EmailButton({
   const handleEmailClick = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      setIsCopied(true);
-      setCopyFailed(false);
+      setStatus("copied");
 
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       timeoutRef.current = setTimeout(
-        () => setIsCopied(false),
+        () => setStatus("idle"),
         COPY_RESET_DELAY_MS,
       );
     } catch {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      setIsCopied(false);
-      setCopyFailed(true);
+      setStatus("failed");
     }
   };
 
@@ -44,19 +41,19 @@ export default function EmailButton({
         onClick={handleEmailClick}
         aria-label="Copy email address"
         className="portfolio-action email-copy"
-        data-copied={isCopied}
+        data-copied={status === "copied"}
       >
-        Email <span className="action-mark" aria-hidden="true">{isCopied ? "[COPIED]" : "[+]"}</span>
+        Email <span className="action-mark" aria-hidden="true">{status === "copied" ? "[COPIED]" : "[+]"}</span>
       </button>
       <span role="status" className="sr-only">
-        {isCopied ? "Email address copied." : ""}
+        {status === "copied" ? "Email address copied." : ""}
       </span>
-      {copyFailed && (
+      {status === "failed" && (
         <span role="status" className="email-copy-error">
           Couldn&apos;t copy. Email{" "}
           <a
             href={`mailto:${email}`}
-            className="text-link email-address"
+            className="text-link"
           >
             {email}
           </a>
@@ -64,7 +61,7 @@ export default function EmailButton({
         </span>
       )}
       <noscript>
-        <a href={`mailto:${email}`} className="text-link email-address">
+        <a href={`mailto:${email}`} className="text-link">
           {email}
         </a>
       </noscript>

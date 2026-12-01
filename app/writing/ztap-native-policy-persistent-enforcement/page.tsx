@@ -1,7 +1,8 @@
-import Link from "next/link";
+import IntentLink from "@/components/IntentLink";
 import ArticleHeader from "@/components/ArticleHeader";
 import ArticleStructuredData from "@/components/ArticleStructuredData";
 import { getArticleMetadata } from "@/lib/seo";
+import "../article.css";
 
 const slug = "ztap-native-policy-persistent-enforcement";
 const revision = "ce4ecfe1c0e9aeca176b39aa1a10af590f447008";
@@ -14,17 +15,17 @@ export const metadata = getArticleMetadata(slug);
 
 export default function NativePolicyPersistentEnforcementPage() {
   return (
-    <section className="article-page">
+    <article className="article-page">
       <ArticleStructuredData slug={slug} />
       <ArticleHeader slug={slug} />
 
-      <article className="article-prose">
+      <div className="article-prose">
         <div className="article-body">
           <p>
             when i wrote{" "}
-            <Link href="/writing/building-zero-trust-with-ebpf" className="article-link">
+            <IntentLink href="/writing/building-zero-trust-with-ebpf" className="article-link">
               Building Zero Trust with eBPF
-            </Link>
+            </IntentLink>
             , ZTAP had its own policy model, several enforcement backends, and a
             fairly broad idea of what it wanted to be. the current project has a
             narrower job: take native Kubernetes NetworkPolicy objects, resolve
@@ -435,7 +436,7 @@ commit the snapshot for the eBPF ingress / egress hooks`}</code></pre>
             prerequisites, and lifecycle limits part of the design.
           </p>
         </div>
-      </article>
-    </section>
+      </div>
+    </article>
   );
 }

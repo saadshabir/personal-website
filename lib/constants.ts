@@ -45,15 +45,6 @@ type WritingEntry = {
   projectId?: string;
 };
 
-export type Experience = {
-  id: string;
-  position: string;
-  company: string;
-  startDate: string;
-  endDate: string;
-  description: readonly string[];
-};
-
 // Projects data
 export const PROJECTS = [
   {
@@ -66,15 +57,6 @@ export const PROJECTS = [
     tags: ["eBPF", "Kubernetes", "Network policy"],
   },
   {
-    id: "002",
-    name: "NetScope",
-    category: "active",
-    url: "https://github.com/saadshabir/NetScope",
-    description:
-      "Rust CLI for offline PCAP analysis and live packet capture, with TCP/UDP flow tracking, SYN-flood and port-scan heuristics, a local dashboard, and Prometheus metrics.",
-    tags: ["Rust", "Packet analysis", "Flow analysis"],
-  },
-  {
     id: "007",
     name: "RouteProof",
     category: "active",
@@ -82,6 +64,15 @@ export const PROJECTS = [
     description:
       "C++20 routing simulator for OSPF-style networks with ECMP, deterministic link/router failure replay, and reachability analysis. Validated against FRRouting with reproducible benchmarks.",
     tags: ["C++20", "OSPF", "Network verification"],
+  },
+  {
+    id: "002",
+    name: "NetScope",
+    category: "active",
+    url: "https://github.com/saadshabir/NetScope",
+    description:
+      "Rust CLI for offline PCAP analysis and live packet capture, with TCP/UDP flow tracking, SYN-flood and port-scan heuristics, a local dashboard, and Prometheus metrics.",
+    tags: ["Rust", "Packet analysis", "Flow analysis"],
   },
   {
     id: "003",
@@ -166,17 +157,3 @@ export const WRITING = articles.map((article) => ({
   ...article,
   url: `/writing/${article.slug}`,
 }));
-
-// Experience data
-export const EXPERIENCE: readonly Experience[] = [
-  {
-    id: "ariestech",
-    position: "Network Technician",
-    company: "AriesTECH",
-    startDate: "2024-01",
-    endDate: "2025-04",
-    description: [
-      "Configured and supported Cisco network infrastructure, maintained 99.9% uptime, and used Python to cut setup time by 30%.",
-    ],
-  },
-] as const;

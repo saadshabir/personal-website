@@ -1,4 +1,4 @@
-import Link from "next/link";
+import IntentLink from "@/components/IntentLink";
 import { PROJECTS } from "@/lib/constants";
 
 export default function RelatedProject({
@@ -15,12 +15,12 @@ export default function RelatedProject({
       className="related-project"
     >
       <span>Project</span>
-      <Link
+      <IntentLink
         href={`/projects#${project.name.toLowerCase()}`}
         className="portfolio-action"
       >
         {project.name} <span className="action-mark" aria-hidden="true">[→]</span>
-      </Link>
+      </IntentLink>
       <a
         href={project.url}
         target="_blank"

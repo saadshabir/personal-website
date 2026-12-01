@@ -1,16 +1,17 @@
 import ArticleStructuredData from "@/components/ArticleStructuredData";
 import ArticleHeader from "@/components/ArticleHeader";
 import { getArticleMetadata } from "@/lib/seo";
+import "../article.css";
 
 export const metadata = getArticleMetadata("add-commutative");
 
 export default function BlogPostPage() {
   return (
-    <section className="article-page">
+    <article className="article-page">
       <ArticleStructuredData slug="add-commutative" />
       <ArticleHeader slug="add-commutative" title="using a computer to prove a + b = b + a" />
 
-      <article className="article-prose">
+      <div className="article-prose">
         <div className="article-body">
           <p>
             In this post I&apos;ll prove the seemingly trivial fact that addition over the
@@ -356,7 +357,7 @@ open nat`}
             definitely be spending more time with this language in my future studies.
           </p>
         </div>
-      </article>
-    </section>
+      </div>
+    </article>
   );
 }

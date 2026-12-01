@@ -15,6 +15,7 @@ export default function ArticleStructuredData({ slug }: { slug: string }) {
     image: getShareImage(slug, article.title).url,
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    isPartOf: { "@id": getCanonicalUrl(SEO_PAGES.writing.path) },
     author: AUTHOR,
     inLanguage: SITE_CONFIG.language,
   };

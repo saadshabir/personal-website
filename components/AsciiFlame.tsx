@@ -35,7 +35,8 @@ export default function AsciiFlame() {
     const measure = gauge.current;
     if (!display || !measure || !engine) return;
 
-    const { createFlame, stepFlame } = engine;
+    const { createFlame, stepFlame, renderFlame } = engine;
+    const text = display.appendChild(document.createTextNode(""));
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let flame: ReturnType<typeof createFlame> | undefined;
     let inView = false;
@@ -49,22 +50,22 @@ export default function AsciiFlame() {
 
     function tick(now: number) {
       animation = 0;
-      if (!display || !flame || !inView) return;
+      if (!flame || !inView) return;
       if (now - previousFrame < FRAME_MS) {
         animation = requestAnimationFrame(tick);
         return;
       }
 
       previousFrame = now;
-      const frame = stepFlame(flame, ignited.current, now);
-      display.textContent = frame;
-      if (ignited.current || frame) animation = requestAnimationFrame(tick);
+      stepFlame(flame, ignited.current, now);
+      text.data = renderFlame(flame);
+      if (ignited.current || text.length) animation = requestAnimationFrame(tick);
     }
 
     function draw() {
-      if (!display || !flame || !inView) return;
+      if (!flame || !inView) return;
       if (!motion.matches) {
-        if (!animation && (ignited.current || display.textContent)) {
+        if (!animation && (ignited.current || text.length)) {
           animation = requestAnimationFrame(tick);
         }
         return;
@@ -72,13 +73,12 @@ export default function AsciiFlame() {
 
       stopAnimation();
       flame.heat.fill(0);
-      let frame = "";
       if (ignited.current) {
         for (let i = 0; i < flame.rows + 20; i++) {
-          frame = stepFlame(flame, true, i * FRAME_MS);
+          stepFlame(flame, true, i * FRAME_MS);
         }
       }
-      display.textContent = frame;
+      text.data = ignited.current ? renderFlame(flame) : "";
     }
 
     function resize() {
@@ -91,7 +91,7 @@ export default function AsciiFlame() {
 
       if (flame?.columns === columns && flame.rows === rows) return;
       flame = createFlame(columns, rows);
-      display.textContent = "";
+      text.data = "";
       if (ignited.current) draw();
     }
 
@@ -115,6 +115,7 @@ export default function AsciiFlame() {
       visibilityObserver.disconnect();
       visibilityObserver.takeRecords();
       motion.removeEventListener("change", draw);
+      text.remove();
     };
   }, [engine]);
 

@@ -1,8 +1,8 @@
-import Link from "next/link";
+import IntentLink from "@/components/IntentLink";
 import localFont from "next/font/local";
 import EmailButton from "@/components/EmailButton";
 import JsonLd from "@/components/JsonLd";
-import { EXPERIENCE, SITE_CONFIG } from "@/lib/constants";
+import { SITE_CONFIG } from "@/lib/constants";
 import { AUTHOR, getCanonicalUrl, getPageMetadata } from "@/lib/seo";
 
 // This subset contains the name only. See fonts/README.md before changing it.
@@ -28,7 +28,7 @@ export default function Home() {
         publisher: AUTHOR,
       }} />
 
-      <header className="portfolio-identity">
+      <header>
         <div className="portfolio-name">
           <h1>{SITE_CONFIG.name}</h1>
           <bdi className={`portfolio-name-urdu ${urdu.variable}`} lang="ur" dir="rtl">محمد سعد شبیر</bdi>
@@ -37,33 +37,24 @@ export default function Home() {
         <p>{SITE_CONFIG.location}</p>
       </header>
 
-      <nav aria-label="Work experience">
-        <ul>
-          {EXPERIENCE.map(({ id, company, startDate, endDate }) => (
-            <li key={id}>
-              <Link className="portfolio-action work-shortcut" href={`/work#${id}`}>
-                <span>{company}</span>
-                <span className="work-period">
-                  <time dateTime={startDate}>{startDate.slice(0, 4)}</time> → <time dateTime={endDate}>{endDate.slice(0, 4)}</time>
-                </span>
-                <span className="action-mark" aria-hidden="true">[→]</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <p className="work-entry">
+        <span>AriesTECH</span>{" "}
+        <span className="work-period">
+          <time dateTime="2024-01">2024</time> → <time dateTime="2025-04">2025</time>
+        </span>
+      </p>
 
       <nav aria-label="Technical work">
         <ul>
           <li>
-            <Link className="portfolio-action" href="/projects">
+            <IntentLink className="portfolio-action" href="/projects">
               Projects <span className="action-mark" aria-hidden="true">[→]</span>
-            </Link>
+            </IntentLink>
           </li>
           <li>
-            <Link className="portfolio-action" href="/writing">
+            <IntentLink className="portfolio-action" href="/writing">
               Writing <span className="action-mark" aria-hidden="true">[→]</span>
-            </Link>
+            </IntentLink>
           </li>
           <li>
             <a className="portfolio-action" href={SITE_CONFIG.github} target="_blank" rel="noopener noreferrer">
@@ -76,9 +67,9 @@ export default function Home() {
       <nav aria-label="Professional background">
         <ul>
           <li>
-            <Link className="portfolio-action" href="/about">
+            <IntentLink className="portfolio-action" href="/about">
               About <span className="action-mark" aria-hidden="true">[→]</span>
-            </Link>
+            </IntentLink>
           </li>
           <li>
             <a className="portfolio-action" href={SITE_CONFIG.resume} target="_blank" rel="noopener noreferrer">
