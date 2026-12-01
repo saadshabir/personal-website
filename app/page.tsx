@@ -80,11 +80,8 @@ export default function Home() {
 
       <nav aria-label="Contact">
         <ul>
-          <li>
-            <div className="directory-email-copy"><EmailButton email={SITE_CONFIG.email} /></div>
-            <a className="portfolio-action directory-email-compose" href={`mailto:${SITE_CONFIG.email}`}>
-              Email <span className="action-mark" aria-hidden="true">[+]</span>
-            </a>
+          <li className="directory-email-copy">
+            <EmailButton email={SITE_CONFIG.email} />
           </li>
           <li>
             <a className="portfolio-action" href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer">

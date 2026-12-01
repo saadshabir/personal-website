@@ -34,6 +34,8 @@ export default function EmailButton({
     }
   };
 
+  const emailAddress = <span className="email-copy-address">{email}</span>;
+
   return (
     <>
       <button
@@ -50,21 +52,11 @@ export default function EmailButton({
       </span>
       {status === "failed" && (
         <span role="status" className="email-copy-error">
-          Couldn&apos;t copy. Email{" "}
-          <a
-            href={`mailto:${email}`}
-            className="text-link"
-          >
-            {email}
-          </a>
-          .
+          Couldn&apos;t copy. Select the address to copy it.
+          {emailAddress}
         </span>
       )}
-      <noscript>
-        <a href={`mailto:${email}`} className="text-link">
-          {email}
-        </a>
-      </noscript>
+      <noscript>{emailAddress}</noscript>
     </>
   );
 }

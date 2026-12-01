@@ -142,7 +142,6 @@
 
 .work-entry { display: grid; grid-template-columns: 11ch max-content; gap: 1ch; }
 .work-period { white-space: nowrap; }
-.portfolio-directory .directory-email-compose { display: none; }
 
 .portfolio-back {
   position: sticky;
@@ -216,7 +215,8 @@
   .flame-trigger:not(:hover, :focus-visible, [aria-pressed="true"]) .flame-hint { visibility: hidden; }
 }
 
-.email-copy-error { display: block; overflow-wrap: anywhere; }
+.email-copy-error, .email-copy-address { display: block; overflow-wrap: anywhere; text-transform: none; }
+.email-copy-address { user-select: all; }
 .email-copy[data-copied="true"] .action-mark { visibility: visible; }
 .text-link, .article-link {
   text-decoration: underline;
@@ -321,7 +321,8 @@
     justify-content: space-between;
     min-height: 24px;
   }
-  .directory-email-copy, .theme-label { display: none; }
+  .directory-email-copy { display: grid; }
+  .theme-label { display: none; }
   .action-mark { visibility: visible; }
   .portfolio-theme { margin-block: auto 0; padding-block: 0; }
   .portfolio-theme .portfolio-action {
