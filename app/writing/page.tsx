@@ -31,7 +31,6 @@ export default function WritingPage() {
             <time dateTime={item.publishedAt}>{formatWritingDate(item.publishedAt)}</time>
             <h2>{item.title}</h2>
             <span className="action-mark" aria-hidden="true">[→]</span>
-            <p>{item.description}</p>
           </Link>
         ))}
       </div>

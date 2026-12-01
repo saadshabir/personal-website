@@ -1,4 +1,4 @@
-import { PROJECTS, PROJECT_CATEGORIES, WRITING } from "@/lib/constants";
+import { PROJECTS, PROJECT_CATEGORIES } from "@/lib/constants";
 import ProjectCard from "@/components/ProjectCard";
 import { getPageMetadata } from "@/lib/seo";
 
@@ -23,7 +23,6 @@ export default function ProjectsPage() {
                   tags={item.tags}
                   description={item.description}
                   link={item.url}
-                  writing={WRITING.filter((entry) => entry.projectId === item.id)}
                 />
               ))}
             </div>

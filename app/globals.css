@@ -217,16 +217,15 @@
 .project-section + .project-section { margin-block-start: 32px; }
 .project-row { border-block-start: 1px solid var(--surface-border); padding-block: 14px; }
 .project-row:last-child { border-block-end: 1px solid var(--surface-border); }
-.project-row h3 { font-weight: 700; }
 .project-tags { font-size: 14px; margin-block-start: 4px; }
 .project-description { margin-block-start: 6px; }
-.project-links { margin-block-start: 10px; }
-.project-links .portfolio-action {
-  display: inline-flex;
+.project-link {
+  display: flex;
   align-items: baseline;
+  justify-content: space-between;
   gap: 1ch;
-  max-width: 100%;
   padding-inline-start: 0;
+  text-transform: none;
 }
 
 .writing-list { container: writing-list / inline-size; }
@@ -239,15 +238,13 @@
   text-transform: none;
 }
 .writing-row:last-child { border-block-end: 1px solid var(--surface-border); }
-.writing-row time { font-size: 14px; }
+.writing-row time { font-size: 14px; grid-column: 1 / -1; }
 .writing-row h2 { font-weight: 700; }
-.writing-row :is(time, p) { grid-column: 1 / -1; }
 
 @media (min-width: 769px) {
   @container writing-list (min-width: 27rem) {
     .writing-row { grid-template-columns: 11ch minmax(0, 1fr) auto; }
     .writing-row time { grid-column: auto; }
-    .writing-row p { grid-column: 2 / -1; }
   }
 }
 
@@ -275,7 +272,7 @@
   }
   .portfolio-directory { gap: 20px; }
   .portfolio-action, .work-entry { min-height: 28px; }
-  .portfolio-directory nav .portfolio-action, .project-links .portfolio-action {
+  .portfolio-directory nav .portfolio-action {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
