@@ -33,7 +33,6 @@ export default function Home() {
           <h1>{SITE_CONFIG.name}</h1>
           <bdi className={`portfolio-name-urdu ${urdu.variable}`} lang="ur" dir="rtl">محمد سعد شبیر</bdi>
         </div>
-        <p>{SITE_CONFIG.focus}</p>
         <p>{SITE_CONFIG.location}</p>
       </header>
 
