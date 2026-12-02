@@ -63,14 +63,6 @@
     color-scheme: dark;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) {
-      --background: #11111a;
-      --foreground: #dddddd;
-      color-scheme: dark;
-    }
-  }
-
   html {
     scroll-padding-block-start: calc(var(--top-edge) + 40px);
     scroll-padding-block-end: calc(var(--top-edge) + 36px);
@@ -215,6 +207,10 @@
   .flame-trigger:not(:hover, :focus-visible, [aria-pressed="true"]) .flame-hint { visibility: hidden; }
 }
 
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .flame-pane { display: none; }
+}
+
 .email-copy-error, .email-copy-address { display: block; overflow-wrap: anywhere; text-transform: none; }
 .email-copy-address { user-select: all; }
 .email-copy[data-copied="true"] .action-mark { visibility: visible; }
@@ -305,7 +301,6 @@
   .portfolio-shell {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    gap: 16px;
   }
   .portfolio-directory { gap: 28px; }
   .portfolio-directory :is(header, nav ul) {
@@ -337,17 +332,10 @@
   }
   .portfolio-theme .portfolio-action:is(:focus-visible, :active) { background: transparent; }
   .portfolio-theme .portfolio-action:is(:focus-visible, :active) .action-mark { background: var(--foreground); }
-  .portfolio-shell:has(.portfolio-directory) {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto minmax(96px, 1fr);
-  }
-  .portfolio-column:has(.portfolio-directory) { display: contents; }
-  .portfolio-column:has(.portfolio-directory) .portfolio-main { grid-column: 1 / -1; }
+  .portfolio-shell:has(.portfolio-directory) { align-content: stretch; }
   .portfolio-column:has(.portfolio-directory) .portfolio-theme {
     position: static;
-    align-self: end;
-    justify-self: start;
-    margin-block: 0 -6px;
+    padding-block-start: 16px;
   }
   .portfolio-column:has(.portfolio-directory) .portfolio-theme .portfolio-action { justify-items: start; }
   .portfolio-column:has(.portfolio-back) .portfolio-theme {
@@ -357,14 +345,6 @@
     inset-inline-end: var(--edge);
     margin: 0;
   }
-  .flame-pane { position: relative; inset-block-start: auto; block-size: min(42svh, 336px); min-block-size: 192px; }
-  .portfolio-shell:has(.portfolio-directory) .flame-pane {
-    align-self: end;
-    block-size: 100%;
-    min-block-size: 0;
-    max-block-size: 336px;
-  }
-  .portfolio-shell:has(.portfolio-directory) .flame-hint { inset-block: auto 10px; }
 }
 
 @media (forced-colors: active) {

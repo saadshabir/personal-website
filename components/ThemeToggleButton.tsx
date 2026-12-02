@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { useTheme } from "next-themes";
-import { SITE_THEMES } from "@/lib/themes";
+import { DEFAULT_SITE_THEME, SITE_THEMES } from "@/lib/themes";
 
 export function ThemeToggleButton() {
-  const { setTheme, resolvedTheme } = useTheme();
-
   useEffect(() => {
     const root = document.documentElement;
     function syncToolbarColor() {
@@ -14,6 +11,10 @@ export function ThemeToggleButton() {
       for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
         if (meta.content !== background) meta.content = background;
       }
+    }
+
+    function resetRestoredTheme(event: PageTransitionEvent) {
+      if (event.persisted) root.dataset.theme = DEFAULT_SITE_THEME;
     }
 
     const observer = new MutationObserver(syncToolbarColor);
@@ -25,13 +26,18 @@ export function ThemeToggleButton() {
       attributes: true,
       attributeFilter: ["content"],
     });
+    window.addEventListener("pageshow", resetRestoredTheme);
     syncToolbarColor();
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("pageshow", resetRestoredTheme);
+      observer.disconnect();
+    };
   }, []);
 
   function cycleTheme() {
-    const current = SITE_THEMES.findIndex((theme) => theme === resolvedTheme);
-    setTheme(SITE_THEMES[(current + 1) % SITE_THEMES.length]);
+    const root = document.documentElement;
+    const current = SITE_THEMES.findIndex((theme) => theme === root.dataset.theme);
+    root.dataset.theme = SITE_THEMES[(current + 1) % SITE_THEMES.length];
   }
 
   return (

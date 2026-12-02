@@ -2,13 +2,12 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { ThemeProvider } from "next-themes";
 import AsciiFlame from "@/components/AsciiFlame";
 import PortfolioBack from "@/components/PortfolioBack";
 import { ThemeToggleButton } from "@/components/ThemeToggleButton";
 import { SITE_CONFIG } from "@/lib/constants";
 import { AUTHOR } from "@/lib/seo";
-import { SITE_THEMES } from "@/lib/themes";
+import { DEFAULT_SITE_THEME } from "@/lib/themes";
 import "./globals.css";
 
 const mono = localFont({
@@ -41,10 +40,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#cccccf" },
-    { media: "(prefers-color-scheme: dark)", color: "#11111a" },
-  ],
+  themeColor: "#cccccf",
 };
 
 export default function RootLayout({
@@ -53,27 +49,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={SITE_CONFIG.language} className={mono.variable} suppressHydrationWarning>
+    <html lang={SITE_CONFIG.language} className={mono.variable} data-theme={DEFAULT_SITE_THEME}>
       <body>
-        <ThemeProvider
-          attribute="data-theme"
-          defaultTheme="system"
-          themes={[...SITE_THEMES]}
-          enableColorScheme={false}
-          disableTransitionOnChange
-        >
-          <a className="skip-link" href="#main-content">Skip to content</a>
-          <div className="portfolio-shell">
-            <div className="portfolio-column">
-              <PortfolioBack />
-              <main id="main-content" className="portfolio-main" tabIndex={-1}>{children}</main>
-              <footer className="portfolio-theme"><ThemeToggleButton /></footer>
-            </div>
-            <AsciiFlame />
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <div className="portfolio-shell">
+          <div className="portfolio-column">
+            <PortfolioBack />
+            <main id="main-content" className="portfolio-main" tabIndex={-1}>{children}</main>
+            <footer className="portfolio-theme"><ThemeToggleButton /></footer>
           </div>
-          <SpeedInsights />
-          <Analytics />
-        </ThemeProvider>
+          <AsciiFlame />
+        </div>
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
