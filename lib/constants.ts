@@ -125,6 +125,15 @@ export type ProjectName = (typeof PROJECTS)[number]["name"];
 
 const articles: readonly WritingEntry[] = [
   {
+    slug: "ztap-startup",
+    title: "Making ZTAP Fast and Faster",
+    tabTitle: "Making ZTAP Fast and Faster",
+    description:
+      "Recent work on ZTAP’s agent startup, policy compiler, and Docker builds, plus a change to how it stores its compiled eBPF programs.",
+    publishedAt: "2026-12-04",
+    projectId: "001",
+  },
+  {
     slug: "ztap-native-policy-persistent-enforcement",
     title: "ZTAP: Native Policy, Persistent Enforcement",
     tabTitle: "ZTAP Policy",
