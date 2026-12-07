@@ -71,7 +71,7 @@ export const PROJECTS = [
     category: "active",
     url: "https://github.com/saadshabir/NetScope",
     description:
-      "Rust CLI for offline PCAP analysis and live packet capture, with TCP/UDP flow tracking, SYN-flood and port-scan heuristics, a local dashboard, and Prometheus metrics.",
+      "Analyze PCAP files or capture live traffic with a Rust CLI that tracks TCP and UDP flows, measures DNS response times, and extracts visible TLS server names.",
     tags: ["Rust", "Packet analysis", "Flow analysis"],
   },
   {
