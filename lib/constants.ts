@@ -62,7 +62,7 @@ export const PROJECTS = [
     category: "active",
     url: "https://github.com/saadshabir/RouteProof",
     description:
-      "C++20 routing simulator for OSPF-style networks with ECMP, deterministic link/router failure replay, and reachability analysis. Validated against FRRouting with reproducible benchmarks.",
+      "C++20 CLI for verifying reachability in single-area IPv4 OSPF-style networks. Replay link and router failures, run N−1 checks, and see which ECMP paths survive. Validated against FRRouting.",
     tags: ["C++20", "OSPF", "Network verification"],
   },
   {
