@@ -20,10 +20,7 @@ const mono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
-  title: {
-    default: SITE_CONFIG.alternateName,
-    template: "MSS | %s",
-  },
+  title: SITE_CONFIG.alternateName,
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: SITE_CONFIG.name,
   publisher: SITE_CONFIG.name,

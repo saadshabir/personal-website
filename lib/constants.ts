@@ -53,7 +53,7 @@ export const PROJECTS = [
     category: "active",
     url: "https://github.com/saadshabir/ZTAP",
     description:
-      "Experimental Linux agent that enforces Kubernetes NetworkPolicy rules for IPv4 TCP and UDP. It applies updates atomically and keeps the last policy in effect across agent restarts.",
+      "Experimental Kubernetes NetworkPolicy enforcement agent for Linux using eBPF and cgroup v2. Supports atomic policy updates, restart-safe enforcement, and OpenTelemetry flow logging.",
     tags: ["Go", "eBPF", "Kubernetes"],
   },
   {
